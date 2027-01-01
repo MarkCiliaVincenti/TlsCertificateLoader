@@ -8,7 +8,9 @@ namespace TlsCertificateLoader;
 /// <summary>
 /// Represents a loader that allows one to generate and refresh a full chain <see cref="System.Security.Cryptography.X509Certificates.X509Certificate2Collection"/> and <see cref="System.Net.Security.SslStreamCertificateContext"/> for use with Kestrel.
 /// </summary>
+#pragma warning disable CA1515 // Consider making public types internal
 public sealed class TlsCertificateLoader
+#pragma warning restore CA1515 // Consider making public types internal
 {
     private CertificateHolder _defaultCertificateHolder;
     private Dictionary<string, CertificateHolder> _additionalCertificateHolders;
@@ -57,7 +59,7 @@ public sealed class TlsCertificateLoader
     /// <param name="password">The optional password used to decrypt the private key.</param>
     public void AddAdditionalCertificates(string hostname, string fullChainPemFilePath, string privateKeyPemFilePath, string? password = null)
     {
-        _additionalCertificateHolders ??= new(StringComparer.OrdinalIgnoreCase);
+        _additionalCertificateHolders ??= [with(StringComparer.OrdinalIgnoreCase)];
         _additionalCertificateHolders.Add(hostname, new(fullChainPemFilePath, privateKeyPemFilePath, password));
     }
 

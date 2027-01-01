@@ -71,20 +71,20 @@ public struct Certificate : IEquatable<Certificate>
     public string? Password { get; set; } = null;
 
     /// <summary>
-    /// <inheritdoc/>
+    /// Determines whether two certificates have equal values.
     /// </summary>
-    /// <param name="left"><inheritdoc/></param>
-    /// <param name="right"><inheritdoc/></param>
-    /// <returns><inheritdoc/></returns>
+    /// <param name="left">The first certificate to compare.</param>
+    /// <param name="right">The second certificate to compare.</param>
+    /// <returns><see langword="true"/> if the certificates are equal; otherwise, <see langword="false"/>.</returns>
     public static bool operator ==(Certificate left, Certificate right)
         => left.Equals(right);
 
     /// <summary>
-    /// <inheritdoc/>
+    /// Determines whether two certificates have different values.
     /// </summary>
-    /// <param name="left"><inheritdoc/></param>
-    /// <param name="right"><inheritdoc/></param>
-    /// <returns><inheritdoc/></returns>
+    /// <param name="left">The first certificate to compare.</param>
+    /// <param name="right">The second certificate to compare.</param>
+    /// <returns><see langword="true"/> if the certificates are not equal; otherwise, <see langword="false"/>.</returns>
     public static bool operator !=(Certificate left, Certificate right)
         => !left.Equals(right);
 
@@ -94,18 +94,11 @@ public struct Certificate : IEquatable<Certificate>
             && string.Equals(PrivateKeyPemFilePath, other.PrivateKeyPemFilePath, StringComparison.Ordinal)
             && string.Equals(Password, other.Password, StringComparison.Ordinal);
 
-    /// <summary>
     /// <inheritdoc/>
-    /// </summary>
-    /// <param name="obj"><inheritdoc/></param>
-    /// <returns><inheritdoc/></returns>
     public override readonly bool Equals(object? obj)
         => obj is Certificate certificate && ((IEquatable<Certificate>)this).Equals(certificate);
 
-    /// <summary>
     /// <inheritdoc/>
-    /// </summary>
-    /// <returns><inheritdoc/></returns>
     public override readonly int GetHashCode()
         => HashCode.Combine(
             Hostname?.ToLowerInvariant(),

@@ -2,6 +2,7 @@
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <SuppressNETCoreSdkPreviewMessage>true</SuppressNETCoreSdkPreviewMessage>
     <CheckNotRecommendedTargetFramework>false</CheckNotRecommendedTargetFramework>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
