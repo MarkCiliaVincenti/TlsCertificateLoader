@@ -1,3 +1,5 @@
+using System;
+using System.Net;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -5,8 +7,6 @@ using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Net.Http.Headers;
 using NetworkPorts;
-using System;
-using System.Net;
 using TlsCertificateLoader.Extensions;
 
 var host = Host.CreateDefaultBuilder(args).ConfigureWebHostDefaults(webBuilder =>

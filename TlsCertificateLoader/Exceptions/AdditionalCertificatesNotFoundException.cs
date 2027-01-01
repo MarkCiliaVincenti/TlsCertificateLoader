@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace TlsCertificateLoader.Exceptions;
@@ -9,13 +9,13 @@ namespace TlsCertificateLoader.Exceptions;
 [Serializable]
 public sealed class AdditionalCertificatesNotFoundException : KeyNotFoundException
 {
-    /// <summary>
-    /// The hostname provided
-    /// </summary>
-    public string HostName { get; internal set; }
-
     internal AdditionalCertificatesNotFoundException(string hostname) : base("Additional certificates not found.")
     {
         HostName = hostname;
     }
+
+    /// <summary>
+    /// Gets the hostname provided.
+    /// </summary>
+    public string HostName { get; internal set; }
 }

@@ -1,12 +1,12 @@
+using System;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Net.Http.Headers;
-using System;
 
 namespace TlsCertificateLoader.Models;
 
 /// <summary>
-/// TlsCertificateLoader middleware for Certbot app options
+/// TlsCertificateLoader middleware for Certbot app options.
 /// </summary>
 public sealed class TlsCertificateLoaderAppOptions
 {
@@ -44,12 +44,12 @@ public sealed class TlsCertificateLoaderAppOptions
     };
 
     /// <summary>
-    /// Redirects www.mydomain.tld to mydomain.tld
+    /// Gets or sets a value indicating whether it should redirect www.mydomain.tld to mydomain.tld.
     /// </summary>
     public bool RedirectWwwSubdomainToDomain { get; set; } = true;
 
     /// <summary>
-    /// Redirects unencrypted HTTP traffic to HTTPS
+    /// Gets or sets a value indicating whether it should redirect unencrypted HTTP traffic to HTTPS.
     /// </summary>
     public bool RedirectHttpToHttps { get; set; } = true;
 }

@@ -1,6 +1,8 @@
-﻿namespace TlsCertificateLoader;
+namespace TlsCertificateLoader;
 
 internal sealed class Program
 {
-    internal static void Main() { }
+    internal static void Main()
+    {
+    }
 }

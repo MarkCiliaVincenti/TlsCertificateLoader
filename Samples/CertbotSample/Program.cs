@@ -1,10 +1,10 @@
+using System.Net;
 using CertbotSample;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using NetworkPorts;
-using System.Net;
 using TlsCertificateLoader.Extensions;
 
 var host = Host.CreateDefaultBuilder(args).ConfigureWebHostDefaults(webBuilder =>

@@ -12,4 +12,5 @@
     <File Path="stylecop.json" />
   </Folder>
   <Project Path="TlsCertificateLoader/TlsCertificateLoader.csproj" />
+  <Project Path="TlsCertificateLoader.Tests/TlsCertificateLoader.Tests.csproj" />
 </Solution>

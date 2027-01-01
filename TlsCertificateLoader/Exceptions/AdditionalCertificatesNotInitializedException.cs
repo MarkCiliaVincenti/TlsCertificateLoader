@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace TlsCertificateLoader.Exceptions;
 
@@ -9,5 +9,6 @@ namespace TlsCertificateLoader.Exceptions;
 public sealed class AdditionalCertificatesNotInitializedException : InvalidOperationException
 {
     internal AdditionalCertificatesNotInitializedException() : base("Additional certificates not initialized.")
-    { }
+    {
+    }
 }
