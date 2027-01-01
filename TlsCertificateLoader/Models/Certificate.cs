@@ -6,7 +6,9 @@ namespace TlsCertificateLoader.Models;
 /// <summary>
 /// TlsCertificateLoader certificate model.
 /// </summary>
+#pragma warning disable CA1515 // Consider making public types internal
 public struct Certificate : IEquatable<Certificate>
+#pragma warning restore CA1515 // Consider making public types internal
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Certificate"/> struct.
