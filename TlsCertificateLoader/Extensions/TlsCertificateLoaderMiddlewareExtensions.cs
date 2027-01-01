@@ -1,9 +1,9 @@
+using System;
+using System.Collections.Generic;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
 
 #if NET6_0
 using System.Runtime.Versioning;
@@ -21,7 +21,7 @@ namespace TlsCertificateLoader.Extensions;
 #endif
 public static class TlsCertificateLoaderMiddlewareExtensions
 {
-    private const string WELL_KNOWN = "/.well-known";
+    private const string WELLKNOWN = "/.well-known";
 
     extension(IWebHostBuilder webBuilder)
     {
@@ -179,6 +179,7 @@ public static class TlsCertificateLoaderMiddlewareExtensions
                     app.UseDefaultFiles(tlsCertificateLoaderAppOptions.DefaultFilesOptions);
                 }
             }
+
             if (tlsCertificateLoaderAppOptions.UseStaticFiles)
             {
                 if (tlsCertificateLoaderAppOptions.StaticFileOptions is null)
@@ -196,7 +197,7 @@ public static class TlsCertificateLoaderMiddlewareExtensions
                 app.Use(async (context, next) =>
                 {
                     var uri = context.Request.Path.Value ?? string.Empty;
-                    if (uri.StartsWith(WELL_KNOWN, StringComparison.OrdinalIgnoreCase))
+                    if (uri.StartsWith(WELLKNOWN, StringComparison.OrdinalIgnoreCase))
                     {
                         await next();
                     }
@@ -207,11 +208,12 @@ public static class TlsCertificateLoaderMiddlewareExtensions
                 app.Use(async (context, next) =>
                 {
                     var uri = context.Request.Path.Value ?? string.Empty;
-                    if (uri.StartsWith(WELL_KNOWN, StringComparison.OrdinalIgnoreCase))
+                    if (uri.StartsWith(WELLKNOWN, StringComparison.OrdinalIgnoreCase))
                     {
                         await next();
                         return;
                     }
+
                     if (!context.Request.IsHttps)
                     {
                         var withHttps = $"https://{context.Request.Host}{uri}";
@@ -232,11 +234,13 @@ public static class TlsCertificateLoaderMiddlewareExtensions
                             context.Response.Redirect(finalUri, permanent: true);
                             return;
                         }
+
                         await next();
                         return;
                     }
+
                     var uri = context.Request.Path.Value ?? string.Empty;
-                    if (uri.StartsWith(WELL_KNOWN, StringComparison.OrdinalIgnoreCase))
+                    if (uri.StartsWith(WELLKNOWN, StringComparison.OrdinalIgnoreCase))
                     {
                         await next();
                         return;
@@ -256,15 +260,18 @@ public static class TlsCertificateLoaderMiddlewareExtensions
                             context.Response.Redirect(finalUri, permanent: true);
                             return;
                         }
+
                         await next();
                         return;
                     }
+
                     var uri = context.Request.Path.Value ?? string.Empty;
-                    if (uri.StartsWith(WELL_KNOWN, StringComparison.OrdinalIgnoreCase))
+                    if (uri.StartsWith(WELLKNOWN, StringComparison.OrdinalIgnoreCase))
                     {
                         await next();
                         return;
                     }
+
                     var withHttps = $"https://{context.Request.Host}{uri}";
                     context.Response.Redirect(withHttps, permanent: true);
                 });

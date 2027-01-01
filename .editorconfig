@@ -15,12 +15,8 @@ insert_final_newline = true
 end_of_line = lf
 max_line_length = off
 
-# YAML indentation
-[*.{yml,yaml}]
-indent_size = 2
-
-# XML indentation
-[*.{csproj,xml}]
+# Project and solution files
+[*.{csproj,props,slnx,targets,xml,json}]
 indent_size = 2
 
 ###############################
@@ -366,6 +362,9 @@ dotnet_diagnostic.CA1062.severity = suggestion
 # disable warning CA1508: Avoid dead conditional code
 dotnet_diagnostic.CA1508.severity = suggestion
 
+# disable warning CA1515: Consider making public types internal
+dotnet_diagnostic.CA1515.severity = suggestion
+
 # disable warning CA1716: Identifiers should not match keywords
 dotnet_diagnostic.CA1716.severity = suggestion
 
@@ -411,12 +410,6 @@ dotnet_diagnostic.CA3006.severity = suggestion
 ###############
 ### DISABLED  #
 ###############
-# disable warning CA1515: Consider making public types internal
-dotnet_diagnostic.CA1515.severity = none
-
-# disable warning CS8618: Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
-dotnet_diagnostic.CS8618.severity = none
-
 # disable warning SA1009: Closing parenthesis should be followed by a space.
 dotnet_diagnostic.SA1009.severity = none
 
@@ -431,6 +424,9 @@ dotnet_diagnostic.SA1108.severity = none
 
 # disable warning SA1118: Parameter must not span multiple lines.
 dotnet_diagnostic.SA1118.severity = none
+
+# disable warning SA1124: Do not use regions
+dotnet_diagnostic.SA1124.severity = none
 
 # disable warning SA1128:: Put constructor initializers on their own line
 dotnet_diagnostic.SA1128.severity = none
@@ -520,10 +516,7 @@ dotnet_diagnostic.IDISP007.severity = suggestion
 # disable warning IDISP008: Don't assign member with injected and created disposables
 dotnet_diagnostic.IDISP008.severity = suggestion
 
-[tests/**.{cs,vb}]
-# disable warning SA0001: XML comment analysis is disabled due to project configuration
-dotnet_diagnostic.SA0001.severity = none
-
+[**/*Tests/**/*.cs]
 # disable warning CA1707: Identifiers should not contain underscores
 dotnet_diagnostic.CA1707.severity = none
 
@@ -538,3 +531,7 @@ dotnet_diagnostic.xUnit1028.severity = none
 
 # CA1826: Do not use Enumerable methods on indexable collections
 dotnet_diagnostic.CA1826.severity = suggestion
+
+dotnet_diagnostic.SA1633.severity = warning
+
+dotnet_diagnostic.SA0001.severity = none

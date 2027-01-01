@@ -1,8 +1,8 @@
-using Microsoft.Extensions.FileProviders;
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
+using Microsoft.Extensions.FileProviders;
 using TlsCertificateLoader.Exceptions;
 
 namespace CertbotSample;
@@ -21,6 +21,18 @@ public class Worker : IWorker, IDisposable
     private readonly PhysicalFileProvider _fileProvider;
     private readonly PhysicalFileProvider _fileProviderWww;
     private bool _disposedValue;
+
+    public Worker()
+    {
+        _fileProvider = new(Path.Combine(CertbotCertificatesPath, "archive", DefaultHostname));
+        _fileProviderWww = new(Path.Combine(CertbotCertificatesPath, "archive", WwwHostname));
+        var defaultPath = Path.Combine(CertbotCertificatesPath, "live", DefaultHostname);
+        var wwwPath = Path.Combine(CertbotCertificatesPath, "live", WwwHostname);
+        TlsCertificateLoader = new(Path.Combine(defaultPath, "fullchain.pem"), Path.Combine(defaultPath, "privkey.pem"));
+        TlsCertificateLoader.AddAdditionalCertificates(WwwHostname, Path.Combine(wwwPath, "fullchain.pem"), Path.Combine(wwwPath, "privkey.pem"));
+        ChangeToken(_fileProvider, false);
+        ChangeToken(_fileProviderWww, true);
+    }
 
     public TlsCertificateLoader.TlsCertificateLoader TlsCertificateLoader { get; private set; }
 
@@ -64,18 +76,6 @@ public class Worker : IWorker, IDisposable
                 Debug.WriteLine($"Default certificates refresh failed because initialization did not happen");
             }
         }
-    }
-
-    public Worker()
-    {
-        _fileProvider = new(Path.Combine(CertbotCertificatesPath, "archive", DefaultHostname));
-        _fileProviderWww = new(Path.Combine(CertbotCertificatesPath, "archive", WwwHostname));
-        var defaultPath = Path.Combine(CertbotCertificatesPath, "live", DefaultHostname);
-        var wwwPath = Path.Combine(CertbotCertificatesPath, "live", WwwHostname);
-        TlsCertificateLoader = new(Path.Combine(defaultPath, "fullchain.pem"), Path.Combine(defaultPath, "privkey.pem"));
-        TlsCertificateLoader.AddAdditionalCertificates(WwwHostname, Path.Combine(wwwPath, "fullchain.pem"), Path.Combine(wwwPath, "privkey.pem"));
-        ChangeToken(_fileProvider, false);
-        ChangeToken(_fileProviderWww, true);
     }
 
     protected virtual void Dispose(bool disposing)

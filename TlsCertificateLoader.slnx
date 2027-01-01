@@ -5,6 +5,7 @@
   </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
     <File Path=".github/workflows/dotnet.yml" />
     <File Path="Directory.Build.props" />
     <File Path="global.json" />
@@ -12,4 +13,5 @@
     <File Path="stylecop.json" />
   </Folder>
   <Project Path="TlsCertificateLoader/TlsCertificateLoader.csproj" />
+  <Project Path="TlsCertificateLoader.Tests/TlsCertificateLoader.Tests.csproj" />
 </Solution>

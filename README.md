@@ -54,5 +54,11 @@ A [sample project using Certbot](https://github.com/MarkCiliaVincenti/TlsCertifi
 
 Refer to the [sample project using Certbot using middleware](https://github.com/MarkCiliaVincenti/TlsCertificateLoader/tree/master/Samples/CertbotSampleUsingMiddleware).
 
+## Certificate renewal
+
+Keep Certbot's scheduled renewal enabled. The refresher watches each hostname's live full chain and private key, plus the corresponding numbered files when a Certbot archive exists. The service account needs read access to those files and directories. Certificate-only renewals work when Certbot reuses the private key.
+
+Changes close together trigger a single reload. If a file is incomplete or the key and certificate do not match, the listener continues serving the last working pair and retries briefly. A later change starts a new attempt. Check the certificate on a fresh TLS connection after renewal.
+
 ## Credits
 [David Fowler](https://github.com/davidfowl) for [this idea](https://github.com/dotnet/aspnetcore/issues/21513#issuecomment-914370034).
